@@ -1,10 +1,10 @@
 <h1 align="center">Bing Wallpaper Archive</h1>
 
 <div align="center">
-  <a id="last_image_link" href="https://bing.npanuhin.me/ROW/en/2026-11-19.jpg">
+  <a id="last_image_link" href="https://bing.npanuhin.me/ROW/en/2026-12-11.jpg">
     <picture>
       <source srcset="https://bing.npanuhin.me/latest.webp" type="image/webp">
-      <img id="last_image" title="Coast redwoods near Melbourne, Victoria, Australia" alt="Coast redwoods near Melbourne, Victoria, Australia" src="https://bing.npanuhin.me/latest.svg">
+      <img id="last_image" title="Panoramic view of Himalayan peaks from Chopta, Uttarakhand, India" alt="Panoramic view of Himalayan peaks from Chopta, Uttarakhand, India" src="https://bing.npanuhin.me/latest.svg">
     </picture>
     <!-- <img id="last_image_badge" alt="Last image: 2025-10-19" src="https://img.shields.io/badge/Last_image-2025--10--19-informational?style=flat"> -->
   </a>
@@ -149,7 +149,7 @@ API files contain information about each image:
         <a href="https://bing.npanuhin.me/US-en.json">US-en.json</a>
       </td>
       <td align="center" id="endpoint_country_size">
-         1.6 MB ↑
+         1.7 MB ↑
       </td>
     </tr>
     <tr>
