@@ -72,6 +72,12 @@
         <span class="legend-swatch swatch-empty"></span>
         <span>No archive data</span>
       </div>
+      {% if has_bing_cutoffs %}
+      <div class="legend-item">
+        <span class="legend-swatch swatch-cutoff"></span>
+        <span>Bing URLs resolve from here</span>
+      </div>
+      {% endif %}
     </div>
 
     <div class="regions-section">
@@ -111,6 +117,9 @@
               </rect>
               {% endfor %}
             </svg>
+            {% if region.bing_cutoff %}
+            <div class="status-bar-cutoff" style="left: {{ region.bing_cutoff.pct }}%;" title="{{ region.bing_cutoff.label }}"></div>
+            {% endif %}
           </div>
           {% if region.date_items %}
           <div class="region-timeline-dates">

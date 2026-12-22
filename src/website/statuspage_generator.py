@@ -2,11 +2,15 @@
 import datetime
 import os
 import sys
+import time
+from collections.abc import Callable
 
+import requests
 from jinja2 import Environment
 
 sys.path.append(os.path.normpath(os.path.join(os.path.dirname(__file__), '../')))
 
+from anticorrupt import MIN_IMAGE_BYTES, is_valid_image
 from cloudflare import CloudflareR2
 from structures import ApiEntry
 from system_utils import mkpath, PATH
@@ -69,9 +73,60 @@ def compute_date_segments(
     return segments
 
 
+BING_PROBE_MIN_INTERVAL = 1.0 / 3.0
+
+
+def bing_url_resolves(url: str, session: requests.Session | None = None) -> bool:
+    client = session or requests
+    try:
+        r = client.head(url, timeout=10, allow_redirects=True)
+        if r.status_code != 200:
+            return False
+        content_length = r.headers.get('Content-Length')
+        if content_length is not None and content_length.isdigit():
+            return int(content_length) >= MIN_IMAGE_BYTES
+        time.sleep(BING_PROBE_MIN_INTERVAL)
+        r_get = client.get(url, timeout=15)
+        if r_get.status_code != 200:
+            return False
+        ok, _ = is_valid_image(r_get.content)
+        return ok
+    except Exception:
+        return False
+
+
+def find_region_bing_cutoff(
+    api: list[ApiEntry],
+    probe_fn: Callable[[str], bool] | None = None,
+) -> datetime.date | None:
+    entries = sorted((e for e in api if e.bing_url), key=lambda e: e.date)
+    if not entries:
+        return None
+
+    probe = probe_fn or bing_url_resolves
+    first_url = entries[0].bing_url
+    if first_url and probe(first_url):
+        return entries[0].date
+
+    last_url = entries[-1].bing_url
+    if not last_url or not probe(last_url):
+        return None
+
+    lo, hi = 0, len(entries) - 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        mid_url = entries[mid].bing_url
+        if mid_url and probe(mid_url):
+            hi = mid
+        else:
+            lo = mid + 1
+    return entries[lo].date
+
+
 def build_status_template_context(
     region_to_api: dict[str, list[ApiEntry]],
     today: datetime.date | None = None,
+    bing_url_probe: Callable[[str], bool] | None = None,
 ) -> dict[str, object]:
     if today is None:
         today = datetime.date.today()
@@ -154,6 +209,25 @@ def build_status_template_context(
         current_year += 1
 
     ticks.append({'pct': 100, 'label': 'Now'})
+
+    region_cutoffs: dict[str, datetime.date | None] = {}
+    if bing_url_probe is not None:
+        for rid in all_region_ids:
+            region_cutoffs[rid] = find_region_bing_cutoff(region_to_api[rid], probe_fn=bing_url_probe)
+    else:
+        last_probe_time: float | None = None
+        with requests.Session() as session:
+            def throttled_probe(url: str) -> bool:
+                nonlocal last_probe_time
+                if last_probe_time is not None:
+                    elapsed = time.monotonic() - last_probe_time
+                    if elapsed < BING_PROBE_MIN_INTERVAL:
+                        time.sleep(BING_PROBE_MIN_INTERVAL - elapsed)
+                last_probe_time = time.monotonic()
+                return bing_url_resolves(url, session=session)
+
+            for rid in all_region_ids:
+                region_cutoffs[rid] = find_region_bing_cutoff(region_to_api[rid], probe_fn=throttled_probe)
 
     region_records: list[dict[str, object]] = []
     for rid in all_region_ids:
@@ -248,6 +322,18 @@ def build_status_template_context(
                         'seg_id': seg_id,
                     })
 
+        cutoff_date = region_cutoffs.get(rid)
+        region_cutoff: dict[str, float | str] | None = None
+        if cutoff_date is not None and global_min <= cutoff_date <= global_max:
+            cutoff_offset = (cutoff_date - global_min).days
+            cutoff_pct = round(max(0.0, min(100.0, (cutoff_offset / total_days) * 100.0)), 3)
+            cutoff_str = cutoff_date.strftime('%Y-%m-%d')
+            region_cutoff = {
+                'pct': cutoff_pct,
+                'date': cutoff_str,
+                'label': f'Original Bing URLs from {cutoff_str}',
+            }
+
         region_records.append({
             'id': rid,
             'flag': flag,
@@ -258,6 +344,7 @@ def build_status_template_context(
             'images_count_formatted': format_number(images_count, html=True),
             'total_items_formatted': format_number(total_items, html=True),
             'date_range_str': date_range_str,
+            'bing_cutoff': region_cutoff,
             'segments': formatted_segments,
             'date_items': date_items,
         })
@@ -270,6 +357,7 @@ def build_status_template_context(
         'span_years': span_years,
         'total_regions': total_regions,
         'ticks': ticks,
+        'has_bing_cutoffs': any(r['bing_cutoff'] is not None for r in region_records),
         'regions': region_records,
     }
 

@@ -264,3 +264,43 @@ def test_status_template_context_date_items(mock_cloudflare):
     assert date_items2[3]['type'] == 'end'
 
 
+@patch('website.statuspage_generator.CloudflareR2')
+def test_status_template_context_bing_cutoff(mock_cloudflare):
+    mock_instance = MagicMock()
+    mock_instance.get_bucket_usage.return_value = None
+    mock_instance.get_monthly_operations.return_value = None
+    mock_cloudflare.return_value = mock_instance
+
+    entries_us = [
+        ApiEntry(date=datetime.date(2018, 1, 1), url='https://example.com/1.jpg', bing_url='https://bing.com/old'),
+        ApiEntry(date=datetime.date(2019, 5, 10), url='https://example.com/2.jpg', bing_url='https://bing.com/ok1'),
+        ApiEntry(date=datetime.date(2024, 1, 1), url='https://example.com/3.jpg', bing_url='https://bing.com/ok2'),
+    ]
+    entries_de = [
+        ApiEntry(date=datetime.date(2020, 1, 1), url='https://example.com/4.jpg', bing_url='https://bing.com/ok3'),
+    ]
+    entries_none = [
+        ApiEntry(date=datetime.date(2015, 1, 1), url='https://example.com/5.jpg', bing_url='https://bing.com/dead'),
+    ]
+
+    def fake_probe(url: str) -> bool:
+        return 'ok' in url
+
+    ctx = build_status_template_context(
+        {'US-en': entries_us, 'DE-de': entries_de, 'FR-fr': entries_none},
+        today=datetime.date(2024, 1, 1),
+        bing_url_probe=fake_probe,
+    )
+    assert ctx['has_bing_cutoffs'] is True
+    regions = {r['id']: r for r in cast(list[dict[str, Any]], ctx['regions'])}
+
+    us_cutoff = cast(dict[str, Any], regions['US-en']['bing_cutoff'])
+    assert us_cutoff['date'] == '2019-05-10'
+    assert 0.0 < us_cutoff['pct'] < 100.0
+
+    de_cutoff = cast(dict[str, Any], regions['DE-de']['bing_cutoff'])
+    assert de_cutoff['date'] == '2020-01-01'
+
+    assert regions['FR-fr']['bing_cutoff'] is None
+
+
