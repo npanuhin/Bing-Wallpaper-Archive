@@ -162,7 +162,7 @@ def build_status_template_context(
         storage = CloudflareR2()
         usage = storage.get_bucket_usage()
         if usage is not None:
-            total_gigabytes = int(usage[0] // (1024 ** 3))
+            total_gigabytes = int(usage[0] // (1000 ** 3))
 
         ops = storage.get_monthly_operations()
         if ops is not None:

@@ -16,9 +16,9 @@ function getAvgImageSizeBytes(): number {
 }
 
 function formatFileSize(bytes: number): string {
-    const kb = bytes / 1024
-    const mb = kb / 1024
-    const gb = mb / 1024
+    const kb = bytes / 1000
+    const mb = kb / 1000
+    const gb = mb / 1000
 
     if (gb >= 1) {
         return `${gb.toFixed(1)}\u202FGB`

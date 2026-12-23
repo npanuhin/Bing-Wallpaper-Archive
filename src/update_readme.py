@@ -36,7 +36,7 @@ def format_size_value(size_mb: float) -> str:
 
 
 def format_endpoint_size(size_bytes, can_increase=False):
-    size_mb = size_bytes / (1024 * 1024)
+    size_mb = size_bytes / (1000 * 1000)
     val = format_size_value(size_mb)
 
     digits_count = sum(c.isdigit() for c in val)

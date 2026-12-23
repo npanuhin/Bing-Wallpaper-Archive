@@ -180,7 +180,7 @@ def test_compute_date_segments():
 @patch('website.statuspage_generator.CloudflareR2')
 def test_generate_status_page(mock_cloudflare, temp_website_root, tmp_path):
     mock_instance = MagicMock()
-    mock_instance.get_bucket_usage.return_value = (50 * 1024 ** 3, 1000)
+    mock_instance.get_bucket_usage.return_value = (50 * 1000 ** 3, 1000)
     mock_cloudflare.return_value = mock_instance
 
     status_dir = temp_website_root / 'status'
@@ -213,7 +213,7 @@ def test_generate_status_page(mock_cloudflare, temp_website_root, tmp_path):
 @patch('website.statuspage_generator.CloudflareR2')
 def test_status_template_context_date_items(mock_cloudflare):
     mock_instance = MagicMock()
-    mock_instance.get_bucket_usage.return_value = (50 * 1024 ** 3, 1000)
+    mock_instance.get_bucket_usage.return_value = (50 * 1000 ** 3, 1000)
     mock_cloudflare.return_value = mock_instance
 
     entries = [

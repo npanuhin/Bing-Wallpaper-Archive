@@ -22,3 +22,7 @@ Rules for any AI assistant working in this repository.
 - Never run code that interacts with Cloudflare in any way, including any read or write operation against Cloudflare R2.
 - For reading archived images, use only the public mirror at `https://bing.npanuhin.me`.
 - Do not execute scripts that authenticate with Cloudflare, list buckets, upload, delete, or otherwise touch R2 objects directly.
+
+## File sizes
+
+- Use SI decimal units (base `1000`: KB, MB, GB) instead of binary units (base `1024`: KiB, MiB, GiB) for all file size calculations and displays, matching Cloudflare R2.
