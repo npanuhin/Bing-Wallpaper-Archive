@@ -1,10 +1,10 @@
 <h1 align="center">Bing Wallpaper Archive</h1>
 
 <div align="center">
-  <a id="last_image_link" href="https://bing.npanuhin.me/ROW/en/2026-12-22.jpg">
+  <a id="last_image_link" href="https://bing.npanuhin.me/ROW/en/2026-12-27.jpg">
     <picture>
       <source srcset="https://bing.npanuhin.me/latest.webp" type="image/webp">
-      <img id="last_image" title="Florianópolis, Campeche Beach, Brazil" alt="Florianópolis, Campeche Beach, Brazil" src="https://bing.npanuhin.me/latest.svg">
+      <img id="last_image" title="Aurora borealis over Ilulissat, Greenland" alt="Aurora borealis over Ilulissat, Greenland" src="https://bing.npanuhin.me/latest.svg">
     </picture>
     <!-- <img id="last_image_badge" alt="Last image: 2025-10-19" src="https://img.shields.io/badge/Last_image-2025--10--19-informational?style=flat"> -->
   </a>
@@ -161,7 +161,7 @@ API files contain information about each image:
         <a href="https://bing.npanuhin.me/US-en.2024.json">US-en.2024.json</a>
       </td>
       <td align="center" id="endpoint_year_size">
-        0.39 MB  
+         0.4 MB  
       </td>
     </tr>
     <tr>
