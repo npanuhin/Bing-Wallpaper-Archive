@@ -1,0 +1,3 @@
+[submodule "src/sources"]
+	path = src/sources
+	url = git@github.com:npanuhin/Bing-Wallpaper-Archive-sources.git

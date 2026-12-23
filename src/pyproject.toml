@@ -1,5 +1,5 @@
 [tool.ruff]
-exclude = ["old/"]
+exclude = ["old/", "sources/"]
 line-length = 120
 
 [tool.ruff.format]
@@ -20,7 +20,7 @@ select = [
 flake8-quotes.inline-quotes = "single"
 
 [tool.pyrefly]
-project-excludes = ["old/"]
+project-excludes = ["old/", "sources/"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
