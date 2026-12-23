@@ -6,6 +6,8 @@ __pycache__/
 scripts/multilang_image_diff.csv
 scripts/corrupted_images.txt
 scripts/_reupload_temp/
+scripts/backups/
+scripts/bing_publish_monitor.py
 
 # Generated website
 website/root/
