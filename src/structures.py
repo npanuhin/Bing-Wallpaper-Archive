@@ -11,6 +11,7 @@ class ApiEntry:
     subtitle: str | None = None
     copyright: str | None = None
     description: str | None = None
+    location: tuple[float, float] | None = None
     date: datetime.date
     bing_url: str | None = None
     url: str

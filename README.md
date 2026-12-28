@@ -98,6 +98,7 @@ API files contain information about each image:
     "subtitle": "Subtitle" | null,
     "copyright": "Copyright" | null,
     "description": "Description" | null,
+    "location": [/* latitude */ 0.0, /* longitude */ 0.0] | null,
     "date": "Date in %Y-%m-%d format with leading zeros",
     "bing_url": "Bing URL" | null,
     "url": "Storage URL: https://bing.npanuhin.me/{country}/{language}/{date}.jpg"
@@ -109,6 +110,7 @@ API files contain information about each image:
     "subtitle": "Example subtitle",
     "copyright": "npanuhin/Bing Wallpaper Archive ©",
     "description": "Example description\nThat can span multiple lines",
+    "location": [-44.004891, 170.481224],
     "date": "2024-01-16",
     "bing_url": null,
     "url": "https://bing.npanuhin.me/US/en/2024-01-16.jpg"

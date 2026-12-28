@@ -1,6 +1,7 @@
 import dataclasses
 import datetime
 import os
+import urllib.parse
 from shutil import rmtree
 from collections.abc import Iterable
 from typing import Any
@@ -150,6 +151,22 @@ def update_from_hp_image_archive(region: Region, bing_url_mapping: dict[str, str
         )
 
 
+def parse_maplink_location(maplink_url: str | None) -> tuple[float, float] | None:
+    if not maplink_url:
+        return None
+    try:
+        parsed = urllib.parse.urlparse(maplink_url)
+        pp = urllib.parse.parse_qs(parsed.query).get('pp', [None])[0]
+        if not pp:
+            return None
+        coords_part = pp.split(';', 1)[0]
+        lat_str, lon_str = coords_part.split(',', 1)
+        return (float(lat_str), float(lon_str))
+    except (ValueError, IndexError):
+        warn(f'parse_maplink_location: cannot parse MapLink URL: {maplink_url!r}')
+        return None
+
+
 def update_from_hp_api_model(region: Region, bing_url_mapping: dict[str, str]) -> Iterable[ApiEntry]:
     # https://www.bing.com/hp/api/model?mkt=en-US&setlang=en&cc=US
     print('Getting title, caption, copyright, description and image url from bing.com/hp/api/model...')
@@ -173,6 +190,8 @@ def update_from_hp_api_model(region: Region, bing_url_mapping: dict[str, str]) -
 
         description = image_data['ImageContent']['Description'].strip()
         description = description.replace('  ', ' ')  # Fix for double spaces
+        maplink_url = (image_data['ImageContent'].get('MapLink') or {}).get('Url')
+        location = parse_maplink_location(maplink_url)
 
         if bing_url not in bing_url_mapping:
             bing_url_mapping[bing_url] = upload_image(region, date, bing_url)
@@ -183,6 +202,7 @@ def update_from_hp_api_model(region: Region, bing_url_mapping: dict[str, str]) -
             caption=caption,
             copyright=copyright,
             description=description,
+            location=location,
             bing_url=bing_url,
             url=bing_url_mapping[bing_url]
         )

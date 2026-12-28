@@ -28,7 +28,8 @@ def read_api(api_path: str) -> list[ApiEntry]:
         return [
             ApiEntry(
                 **parsed_json | {
-                    'date': datetime.datetime.strptime(parsed_json['date'], DATE_FORMAT).date()
+                    'date': datetime.datetime.strptime(parsed_json['date'], DATE_FORMAT).date(),
+                    'location': tuple(parsed_json['location']) if parsed_json.get('location') is not None else None,
                 }
             )
             for parsed_json in json.load(file)
