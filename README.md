@@ -139,7 +139,7 @@ API files contain information about each image:
         <a href="https://bing.npanuhin.me/all.json">all.json</a>
       </td>
       <td align="center" id="endpoint_everything_size">
-          23 MB ↑
+          ~23 MB ↑
       </td>
     </tr>
     <tr>
@@ -151,7 +151,7 @@ API files contain information about each image:
         <a href="https://bing.npanuhin.me/US-en.json">US-en.json</a>
       </td>
       <td align="center" id="endpoint_country_size">
-         1.8 MB ↑
+         ~1.8 MB ↑
       </td>
     </tr>
     <tr>
@@ -163,7 +163,7 @@ API files contain information about each image:
         <a href="https://bing.npanuhin.me/US-en.2024.json">US-en.2024.json</a>
       </td>
       <td align="center" id="endpoint_year_size">
-        0.42 MB  
+        ~0.42 MB  
       </td>
     </tr>
     <tr>
@@ -175,7 +175,7 @@ API files contain information about each image:
         <a href="https://bing.npanuhin.me/US-en.2024.01.json">US-en.2024.01.json</a>
       </td>
       <td align="center" id="endpoint_month_size">
-        0.04 MB  
+        ~0.04 MB  
       </td>
     </tr>
     <tr>
@@ -186,7 +186,7 @@ API files contain information about each image:
       <td>
         <b><a href="https://bing.npanuhin.me/US/en/2024-01-16.jpg">US/en/2024-01-16.jpg</a></b>
       </td>
-      <td align="center" id="endpoint_image_size"><b> 3.6 MB  </b></td>
+      <td align="center" id="endpoint_image_size"><b> ~3.6 MB  </b></td>
     </tr>
   </tbody>
 </table>

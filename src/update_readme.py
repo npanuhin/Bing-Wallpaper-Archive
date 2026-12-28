@@ -42,7 +42,7 @@ def format_endpoint_size(size_bytes, can_increase=False):
     digits_count = sum(c.isdigit() for c in val)
     has_dot = '.' in val
 
-    res = val
+    res = '~' + val
     if not has_dot:
         res = '\xa0' + res
 
