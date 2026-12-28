@@ -84,7 +84,7 @@ def test_gen_api_endpoints(temp_website_root):
 
 def test_gen_github_initial_image(temp_website_root, tmp_path):
     # Create a dummy image
-    img = Image.new('RGB', (1920, 1080), color='red')
+    img = Image.new('RGB', (160, 90), color='red')
     img_byte_arr = BytesIO()
     img.save(img_byte_arr, format='JPEG')
     image_content = img_byte_arr.getvalue()
@@ -103,7 +103,7 @@ def test_gen_github_initial_image(temp_website_root, tmp_path):
 
     assert webp_path.exists()
     assert svg_path.exists()
-    assert svg_path.read_text().startswith('<svg>1920x1080 - data:image/jpeg;base64,')
+    assert svg_path.read_text().startswith('<svg>160x90 - data:image/jpeg;base64,')
 
 
 def test_gen_website_initial_image(temp_website_root):
