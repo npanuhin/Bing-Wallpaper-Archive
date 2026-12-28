@@ -10,7 +10,7 @@ from PIL import Image
 from structures import ApiEntry
 from website.build_website import (
     gen_api_endpoints, gen_github_initial_image,
-    gen_website_initial_image, update_website_html, add_headers
+    gen_website_initial_image, update_home_page, add_headers
 )
 from website.statuspage_generator import (
     compute_date_segments,
@@ -124,7 +124,7 @@ def test_gen_website_initial_image(temp_website_root):
         assert saved_img.size == (1920, 1080)  # Should be resized
 
 
-def test_update_website_html(temp_website_root):
+def test_update_home_page(temp_website_root):
     index_html = temp_website_root / 'index.html'
     index_html.write_text('Title: {{ initial_title }}, URL: {{ initial_image_url }}, Desc: {{ initial_description }}')
 
@@ -136,7 +136,7 @@ def test_update_website_html(temp_website_root):
     )
 
     with patch('website.build_website.PATH.WEBSITE_ROOT', str(temp_website_root)):
-        update_website_html(api_entry)
+        update_home_page(api_entry)
 
     content = index_html.read_text()
     assert 'Title: New Title' in content

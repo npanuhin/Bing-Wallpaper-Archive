@@ -1,3 +1,15 @@
+## Running
+
+Use `src/run.py` from the repository root:
+
+```sh
+python src/run.py build   # Rebuild website and update README.md
+python src/run.py check   # Run syntax checks and tests
+python src/run.py bing    # Update the Archive (uploads to Cloudflare R2!)
+```
+
+Optional: install `cwebp` (`winget install Google.Libwebp` on Windows, `sudo apt-get install webp` on Ubuntu) to speed up WebP generation during `build`; otherwise Pillow is used.
+
 ## Code Quality
 
 ```sh

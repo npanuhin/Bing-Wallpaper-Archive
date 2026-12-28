@@ -1,8 +1,12 @@
 import argparse
 import base64
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import os
 import shutil
+import subprocess
 import sys
+import tempfile
+import time
 from dataclasses import asdict
 from io import BytesIO
 
@@ -43,20 +47,24 @@ def gen_api_endpoints(region_to_api: dict[str, list[ApiEntry]]):
     }
 
     # /all.json
-    write_json(all_json_data, mkpath(root, 'all.json'))
-    write_json(all_json_data, mkpath(root, 'all.min.json'), minify=True)
+    os.makedirs(root, exist_ok=True)
+    write_json(all_json_data, [mkpath(root, 'all.json')])
+    write_json(all_json_data, [mkpath(root, 'all.min.json')], minify=True)
 
     for region_id, api in region_to_api.items():
         country, lang = region_id.split('-')
         region_data = all_json_data[region_id]
+        os.makedirs(mkpath(root, country, lang), exist_ok=True)
 
-        # By country: /{country}-{lang}.json
-        write_json(region_data, mkpath(root, f'{region_id}.json'))
-        write_json(region_data, mkpath(root, f'{region_id}.min.json'), minify=True)
-
-        # Backward compatibility: /{country}/{lang}.json
-        write_json(region_data, mkpath(root, country, f'{lang}.json'))
-        write_json(region_data, mkpath(root, country, f'{lang}.min.json'), minify=True)
+        # By country: /{country}-{lang}.json and /{country}/{lang}.json
+        write_json(region_data, [
+            mkpath(root, f'{region_id}.json'),
+            mkpath(root, country, f'{lang}.json'),
+        ])
+        write_json(region_data, [
+            mkpath(root, f'{region_id}.min.json'),
+            mkpath(root, country, f'{lang}.min.json'),
+        ], minify=True)
 
         # By year
         years = sorted(set(entry.date.year for entry in api))
@@ -66,18 +74,16 @@ def gen_api_endpoints(region_to_api: dict[str, list[ApiEntry]]):
                 for entry, entry_json in zip(api, region_data)
                 if entry.date.year == year
             ]
-
-            # By year: /{country}-{lang}.{Y}.json
-            write_json(year_data, mkpath(root, f'{region_id}.{year}.json'))
-            write_json(year_data, mkpath(root, f'{region_id}.{year}.min.json'), minify=True)
-
-            # Backward compatibility: /{country}/{lang}.{Y}.json
-            write_json(year_data, mkpath(root, country, f'{lang}.{year}.json'))
-            write_json(year_data, mkpath(root, country, f'{lang}.{year}.min.json'), minify=True)
-
-            # Backward compatibility: /{country}/{lang}/{Y}.json
-            write_json(year_data, mkpath(root, country, lang, f'{year}.json'))
-            write_json(year_data, mkpath(root, country, lang, f'{year}.min.json'), minify=True)
+            write_json(year_data, [
+                mkpath(root, f'{region_id}.{year}.json'),
+                mkpath(root, country, f'{lang}.{year}.json'),
+                mkpath(root, country, lang, f'{year}.json'),
+            ])
+            write_json(year_data, [
+                mkpath(root, f'{region_id}.{year}.min.json'),
+                mkpath(root, country, f'{lang}.{year}.min.json'),
+                mkpath(root, country, lang, f'{year}.min.json'),
+            ], minify=True)
 
         # By month
         months = sorted(set((entry.date.year, entry.date.month) for entry in api))
@@ -88,18 +94,16 @@ def gen_api_endpoints(region_to_api: dict[str, list[ApiEntry]]):
                 if entry.date.year == year and entry.date.month == month
             ]
             month_str = f'{month:02d}'
-
-            # By month: /{country}-{lang}.{Y}.{M}.json
-            write_json(month_data, mkpath(root, f'{region_id}.{year}.{month_str}.json'))
-            write_json(month_data, mkpath(root, f'{region_id}.{year}.{month_str}.min.json'), minify=True)
-
-            # Backward compatibility: /{country}/{lang}.{Y}.{M}.json
-            write_json(month_data, mkpath(root, country, f'{lang}.{year}.{month_str}.json'))
-            write_json(month_data, mkpath(root, country, f'{lang}.{year}.{month_str}.min.json'), minify=True)
-
-            # Backward compatibility: /{country}/{lang}/{Y}.{M}.json
-            write_json(month_data, mkpath(root, country, lang, f'{year}.{month_str}.json'))
-            write_json(month_data, mkpath(root, country, lang, f'{year}.{month_str}.min.json'), minify=True)
+            write_json(month_data, [
+                mkpath(root, f'{region_id}.{year}.{month_str}.json'),
+                mkpath(root, country, f'{lang}.{year}.{month_str}.json'),
+                mkpath(root, country, lang, f'{year}.{month_str}.json'),
+            ])
+            write_json(month_data, [
+                mkpath(root, f'{region_id}.{year}.{month_str}.min.json'),
+                mkpath(root, country, f'{lang}.{year}.{month_str}.min.json'),
+                mkpath(root, country, lang, f'{year}.{month_str}.min.json'),
+            ], minify=True)
 
 
 def gen_github_initial_image(image_content: bytes):
@@ -114,7 +118,21 @@ def gen_github_initial_image(image_content: bytes):
         draw.rounded_rectangle((0, 0) + img.size, radius=radius, fill=255)
         img.putalpha(mask)
 
-        img.save(README_IMAGE_WEBP_PATH, 'webp', quality=80, method=6)
+        cwebp = shutil.which('cwebp')
+        if cwebp is not None:
+            with tempfile.NamedTemporaryFile(suffix='.png', delete=False) as tmp:
+                tmp_png = tmp.name
+            try:
+                img.save(tmp_png, 'png', compress_level=1)
+                subprocess.run(
+                    [cwebp, '-quiet', '-q', '80', '-m', '6', '-mt', tmp_png, '-o', README_IMAGE_WEBP_PATH],
+                    check=True,
+                )
+            finally:
+                if os.path.exists(tmp_png):
+                    os.remove(tmp_png)
+        else:
+            img.save(README_IMAGE_WEBP_PATH, 'webp', quality=80, method=6)
 
     # Generate SVG with rounded corners
     with open(LATEST_IMAGE_SVG_TEMPLATE, 'r') as file:
@@ -156,7 +174,7 @@ def gen_website_initial_image(image_content: bytes):
         img.save(WEBSITE_INITIAL_IMAGE_PATH, 'jpeg', quality=60, optimize=True)
 
 
-def update_website_html(initial_image_data: ApiEntry):
+def update_home_page(initial_image_data: ApiEntry):
     index_html_path = mkpath(PATH.WEBSITE_ROOT, 'index.html')
     with open(index_html_path, 'r', encoding='utf-8') as file:
         html = file.read()
@@ -172,12 +190,12 @@ def update_website_html(initial_image_data: ApiEntry):
         file.write(rendered_html)
 
 
-def update_download_html(*, dev: bool = False):
+def update_download_page():
     download_html_path = mkpath(PATH.WEBSITE_ROOT, 'download', 'index.html')
     if not os.path.isfile(download_html_path):
         return
 
-    avg_size_bytes = round(calculate_average_image_size(use_cache_only=dev))
+    avg_size_bytes = round(calculate_average_image_size())
 
     with open(download_html_path, 'r', encoding='utf-8') as file:
         html = file.read()
@@ -213,25 +231,35 @@ def build_website(*, dev: bool = False):
     assert initial_image_data.url is not None
     image_content = requests.get(initial_image_data.url).content
 
+    tasks: list[tuple[str, object]] = [('Status page', lambda: generate_status_page(region_to_api))]
     if not dev:
-        print('Generating GitHub initial image...')
-        gen_github_initial_image(image_content)
+        webp_encoder = 'cwebp' if shutil.which('cwebp') is not None else 'Pillow'
+        tasks.append((f'GitHub initial image ({webp_encoder})', lambda: gen_github_initial_image(image_content)))
+        tasks.append(('API endpoints', lambda: gen_api_endpoints(region_to_api)))
 
-        print('Generating website initial image...')
-        gen_website_initial_image(image_content)
+    tasks.append(('Download page', update_download_page))
 
-        print('Generating API endpoints...')
-        gen_api_endpoints(region_to_api)
+    if not dev:
+        tasks.append(('Website initial image', lambda: gen_website_initial_image(image_content)))
 
-    print('Updating website HTML...')
-    update_website_html(initial_image_data)
-    update_download_html(dev=dev)
+    tasks.append(('Home page', lambda: update_home_page(initial_image_data)))
+    tasks.append(('Headers', add_headers))
 
-    print('Generating status page...')
-    generate_status_page(region_to_api)
+    max_workers = min(len(tasks), os.cpu_count() or 4)
+    print(f'Running {len(tasks)} tasks in parallel (workers={max_workers}):')
+    for name, _ in tasks:
+        print(f'  - {name}')
 
-    print('Adding headers...')
-    add_headers()
+    def run_task(name: str, func) -> tuple[str, float]:
+        start = time.perf_counter()
+        func()
+        return name, time.perf_counter() - start
+
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        futures = [executor.submit(run_task, name, func) for name, func in tasks]
+        for future in as_completed(futures):
+            name, elapsed = future.result()
+            print(f'Done: {name} in {elapsed:.1f}s')
 
 
 def _parse_args(argv: list[str]) -> argparse.Namespace:

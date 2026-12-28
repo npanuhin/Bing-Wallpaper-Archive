@@ -6,18 +6,18 @@ from dataclasses import asdict
 from structures import ApiEntry, DATE_FORMAT
 
 
-def write_json(data, path: str, minify: bool = False):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+def write_json(data, paths: list[str], minify: bool = False):
+    content = json.dumps(
+        data,
+        ensure_ascii=False,
+        indent=None if minify else '\t',
+        separators=(',', ':') if minify else None,
+        default=lambda item: item.isoformat() if isinstance(item, (datetime.date, datetime.datetime)) else item,
+    ).encode('utf-8')
 
-    with open(path, 'w', encoding='utf-8', newline='\n') as file:
-        json.dump(
-            data,
-            file,
-            ensure_ascii=False,
-            indent=None if minify else '\t',
-            separators=(',', ':') if minify else None,
-            default=lambda item: item.isoformat() if isinstance(item, (datetime.date, datetime.datetime)) else item,
-        )
+    for path in paths:
+        with open(path, 'wb') as file:
+            file.write(content)
 
 
 def read_api(api_path: str) -> list[ApiEntry]:
@@ -37,8 +37,9 @@ def read_api(api_path: str) -> list[ApiEntry]:
 
 
 def write_api(api: list[ApiEntry], output_path: str, minify: bool = False):
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
     write_json(
         [asdict(entry) for entry in api],
-        output_path,
+        [output_path],
         minify=minify
     )

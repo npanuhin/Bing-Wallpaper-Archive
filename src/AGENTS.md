@@ -26,3 +26,10 @@ Rules for any AI assistant working in this repository.
 ## File sizes
 
 - Use SI decimal units (base `1000`: KB, MB, GB) instead of binary units (base `1024`: KiB, MiB, GiB) for all file size calculations and displays, matching Cloudflare R2.
+
+## Common commands
+
+- Use `src/run.py` instead of calling scripts individually:
+  - `python src/run.py build` — rebuild website and update `README.md`.
+  - `python src/run.py check` — run `ruff check`, `pyrefly check`, and `pytest` in parallel.
+  - `python src/run.py bing` — update the Bing wallpaper archive (interacts with Cloudflare R2; do not run without explicit user permission).

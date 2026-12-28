@@ -1,6 +1,9 @@
 # Cache
-__pycache__/
+cache/
 .cache/
+__pycache__/
+.ruff_cache/
+.pytest_cache/
 
 # AI-generated script artifacts
 scripts/multilang_image_diff.csv

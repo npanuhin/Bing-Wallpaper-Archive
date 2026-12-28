@@ -3,7 +3,6 @@ import os
 import re
 
 from Region import ROW
-from cloudflare import CloudflareR2
 from system_utils import mkpath, PATH
 from image_stats import calculate_average_image_size
 
@@ -56,34 +55,43 @@ def format_endpoint_size(size_bytes, can_increase=False):
     return res
 
 
-def get_avg_size(filename_pattern):
-    normal_sizes = []
-    min_sizes = []
+ENDPOINT_PATTERNS = {
+    'all': re.compile(r'all\.json'),
+    'country': re.compile(r'(?:[A-Z]{2}-[a-z]{2}|[A-Z]{2}/[a-z]{2})\.json'),
+    'year': re.compile(r'(?:[A-Z]{2}-[a-z]{2}|[A-Z]{2}/[a-z]{2})\.\d{4}\.json'),
+    'month': re.compile(r'(?:[A-Z]{2}-[a-z]{2}|[A-Z]{2}/[a-z]{2})\.\d{4}\.\d{2}\.json'),
+}
 
+
+def get_endpoint_avg_sizes() -> dict[str, float]:
     if not os.path.isdir(PATH.WEBSITE_ROOT):
         raise FileNotFoundError(f'Website root directory not found: {PATH.WEBSITE_ROOT}')
 
+    totals = {name: 0 for name in ENDPOINT_PATTERNS}
+    counts = {name: 0 for name in ENDPOINT_PATTERNS}
+
     for root, _, files in os.walk(PATH.WEBSITE_ROOT):
         for f in files:
-            rel_path = os.path.relpath(mkpath(root, f), PATH.WEBSITE_ROOT).replace('\\', '/')
-            if re.fullmatch(filename_pattern, rel_path) or re.fullmatch(filename_pattern, f):
-                size = os.path.getsize(mkpath(root, f))
-                if '.min.' in f:
-                    min_sizes.append(size)
-                else:
-                    normal_sizes.append(size)
+            if '.min.' in f:
+                continue
+            full_path = mkpath(root, f)
+            rel_path = os.path.relpath(full_path, PATH.WEBSITE_ROOT).replace('\\', '/')
+            size: int | None = None
+            for name, pattern in ENDPOINT_PATTERNS.items():
+                if pattern.fullmatch(rel_path) or pattern.fullmatch(f):
+                    if size is None:
+                        size = os.path.getsize(full_path)
+                    totals[name] += size
+                    counts[name] += 1
 
-    avg_normal = sum(normal_sizes) / len(normal_sizes) if normal_sizes else 0
-    avg_min = sum(min_sizes) / len(min_sizes) if min_sizes else 0
+    return {
+        name: totals[name] / counts[name] if counts[name] else 0.0
+        for name in ENDPOINT_PATTERNS
+    }
 
-    return avg_normal, avg_min
 
-
-def format_endpoint_size_cell(size_bytes, size_bytes_min, can_increase=False):
-    s1 = format_endpoint_size(size_bytes, can_increase)
-    # s2 = format_endpoint_size(size_bytes_min, can_increase)
-    # return f'\n        {s1}\n        <br>\n        {s2}\n      '
-    return f'\n        {s1}\n      '
+def format_endpoint_size_cell(size_bytes: float, can_increase: bool = False) -> str:
+    return f'\n        {format_endpoint_size(size_bytes, can_increase)}\n      '
 
 
 def update_readme():
@@ -106,25 +114,18 @@ def update_readme():
     # readme = update_html_attribute(readme, 'last_image_badge', 'src', badge_url)
 
     # Update sizes
-    size_all, size_all_min = get_avg_size(r'all\.json')
+    sizes = get_endpoint_avg_sizes()
     readme = update_html_text(readme, 'endpoint_everything_size',
-                              format_endpoint_size_cell(size_all, size_all_min, can_increase=True))
-
-    size_country, size_country_min = get_avg_size(r'(?:[A-Z]{2}-[a-z]{2}|[A-Z]{2}/[a-z]{2})\.json')
+                              format_endpoint_size_cell(sizes['all'], can_increase=True))
     readme = update_html_text(readme, 'endpoint_country_size',
-                              format_endpoint_size_cell(size_country, size_country_min, can_increase=True))
-
-    size_year, size_year_min = get_avg_size(r'(?:[A-Z]{2}-[a-z]{2}|[A-Z]{2}/[a-z]{2})\.\d{4}\.json')
+                              format_endpoint_size_cell(sizes['country'], can_increase=True))
     readme = update_html_text(readme, 'endpoint_year_size',
-                              format_endpoint_size_cell(size_year, size_year_min, can_increase=False))
-
-    size_month, size_month_min = get_avg_size(r'(?:[A-Z]{2}-[a-z]{2}|[A-Z]{2}/[a-z]{2})\.\d{4}\.\d{2}\.json')
+                              format_endpoint_size_cell(sizes['year'], can_increase=False))
     readme = update_html_text(readme, 'endpoint_month_size',
-                              format_endpoint_size_cell(size_month, size_month_min, can_increase=False))
+                              format_endpoint_size_cell(sizes['month'], can_increase=False))
 
     # Update image size (approximate)
-    storage = CloudflareR2()
-    size_image = calculate_average_image_size(storage)
+    size_image = calculate_average_image_size()
     print(f'Average recent file size: {format_endpoint_size(size_image)}')
 
     readme = update_html_text(readme, 'endpoint_image_size',
