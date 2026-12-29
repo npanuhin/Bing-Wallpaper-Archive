@@ -2,21 +2,77 @@ name: Archive update
 
 on:
   schedule:
-    - cron: '2 8 * * *'  # 8:02 UTC
-#    - cron: '*/10 * * * *'
+    - cron: '35 18 * * *'               # +5 min after en-IN update (UTC)
+    - cron: '5 0,3,5,8,15,16,23 * * *'  # +5 min after other region updates (UTC)
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: "archive_update"
   cancel-in-progress: false
 
 jobs:
+  check:
+    name: Check if update needed
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule'
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - name: Check recent commit and active runs
+        id: check
+        env:
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'EOF'
+          import json
+          import os
+          import urllib.request
+          from datetime import datetime, timezone
+
+          repo = os.environ['REPO']
+          headers = {'Authorization': f'Bearer {os.environ["TOKEN"]}'}
+
+          def get_json(url):
+              req = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  return json.loads(resp.read().decode('utf-8'))
+
+          skip = False
+
+          # 1. Skip if a workflow_dispatch run is already queued or in progress
+          runs_url = f'https://api.github.com/repos/{repo}/actions/workflows/archive_update.yml/runs?event=workflow_dispatch&per_page=5'
+          for run in get_json(runs_url).get('workflow_runs', []):
+              if run.get('status') in ('queued', 'in_progress'):
+                  print(f'Active workflow_dispatch run found: {run["id"]} ({run["status"]}) -> skip')
+                  skip = True
+                  break
+
+          # 2. Skip if api/ was already committed less than 45 minutes ago
+          if not skip:
+              commits_url = f'https://api.github.com/repos/{repo}/commits?per_page=1&path=api'
+              commits = get_json(commits_url)
+              if commits:
+                  last_str = commits[0]['commit']['committer']['date']
+                  age_minutes = (datetime.now(timezone.utc) - datetime.fromisoformat(last_str)).total_seconds() / 60
+                  print(f'Last api commit: {last_str} ({age_minutes:.1f}m ago)')
+                  if age_minutes < 45:
+                      skip = True
+
+          print(f'skip={str(skip).lower()}')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+              f.write(f'skip={str(skip).lower()}\n')
+          EOF
+
   update-archive:
     name: Update archive
     runs-on: ubuntu-latest
+    needs: check
+    if: always() && (github.event_name != 'schedule' || needs.check.outputs.skip != 'true')
 
     steps:
       - name: Clone repository
@@ -85,10 +141,10 @@ jobs:
 
       - name: Get previous commit author
         id: previous_commit
-        run: echo "PREVIOUS_COMMIT_AUHOUR=$(git log -1 --pretty=%an)" >> "$GITHUB_OUTPUT"
+        run: echo "PREVIOUS_COMMIT_AUTHOR=$(git log -1 --pretty=%an)" >> "$GITHUB_OUTPUT"
 
       - name: Commit and push changes (amend previous update)
-        if: ${{ steps.previous_commit.outputs.PREVIOUS_COMMIT_AUHOUR == 'GitHub Actions' }}
+        if: ${{ steps.previous_commit.outputs.PREVIOUS_COMMIT_AUTHOR == 'GitHub Actions' }}
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: Archive update
@@ -100,7 +156,7 @@ jobs:
           skip_fetch: true
 
       - name: Commit and push changes
-        if: ${{ steps.previous_commit.outputs.PREVIOUS_COMMIT_AUHOUR != 'GitHub Actions' }}
+        if: ${{ steps.previous_commit.outputs.PREVIOUS_COMMIT_AUTHOR != 'GitHub Actions' }}
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: Archive update

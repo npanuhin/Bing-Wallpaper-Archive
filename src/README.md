@@ -16,6 +16,32 @@ Optional: install `cwebp` (`winget install Google.Libwebp` on Windows, `sudo apt
 ruff check && pyrefly check && pytest
 ```
 
+## Bing update times (UTC)
+
+All 3 official endpoints update simultaneously at `:01`–`:02` seconds past the listed UTC minute (winter time; DST regions shift by `-1h` in summer).
+
+Example assuming the update happens on **Dec 24** (UTC):
+
+| Regions | Local TZ | Publish (UTC) | Local time | `HPImageArchive.aspx` (`fullstartdate`, UTC) | `hp/api/model` (`Ssd`, local) | `hp/api/v1/imagegallery` (`isoDate`, prev image) |
+|---|---|---|---|---|---|---|
+| `en-GB` | UTC+0 | `00:00` | Dec 24 `00:00` | `202612240000` (Dec 24) | `20261224` (Dec 24) | `20261223` (Dec 23) |
+| `pt-BR` | UTC−3 | `03:00` | Dec 24 `00:00` | `202612240300` (Dec 24) | `20261224` (Dec 24) | `20261223` (Dec 23) |
+| `en-CA`, `fr-CA` | UTC−5 | `05:00` | Dec 24 `00:00` | `202612240500` (Dec 24) | `20261224` (Dec 24) | `20261223` (Dec 23) |
+| `en-US`, `ROW` | UTC−8 | `08:00` | Dec 24 `00:00` | `202612240800` (Dec 24) | `20261224` (Dec 24) | `20261223` (Dec 23) |
+| `ja-JP` | UTC+9 | `15:00` | Dec 25 `00:00` | `202612241500` (Dec 24) | `20261225` (Dec 25) | `20261224` (Dec 24) |
+| `zh-CN` | UTC+8 | `16:00` | Dec 25 `00:00` | `202612241600` (Dec 24) | `20261225` (Dec 25) | `20261224` (Dec 24) |
+| `en-IN` | UTC+5:30 | `18:30` | Dec 25 `00:00` | `202612241830` (Dec 24) | `20261225` (Dec 25) | `20261224` (Dec 24) |
+| `de-DE`, `fr-FR`, `it-IT`, `es-ES` | UTC+1 | `23:00` | Dec 25 `00:00` | `202612242300` (Dec 24) | `20261225` (Dec 25) | `20261224` (Dec 24) |
+
+> `HPImageArchive.aspx` and `hp/api/model` always return the **same newest image** — they just format its date in UTC vs. local time. `hp/api/v1/imagegallery` always returns the **previous day's image** (`-1` day vs. `hp/api/model`). In `src/bing.py`, `parse_date()` adds `+1 day` when `fullstartdate` hour `>= 15` so both match the local date.
+
+Cron schedule (`+5 min` after each publish slot, UTC):
+
+```cron
+5 0,3,5,8,15,16,23 * * *
+35 18 * * *
+```
+
 ## Cloudflare tokens
 
 Tokens and IDs should be placed into the <code><a href="configs">configs</a>/cloudflare_token.json</code> file:
