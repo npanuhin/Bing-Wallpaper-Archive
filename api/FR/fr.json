@@ -11006,9 +11006,9 @@
 	{
 		"title": "Temple de Sas Bahu, fort de Gwalior, Madhya Pradesh, Inde",
 		"caption": "Sculpté dans le grès",
-		"subtitle": null,
+		"subtitle": "Temple de Sas Bahu, Madhya Pradesh, Inde",
 		"copyright": "© ImagesofIndia/Shutterstock",
-		"description": "Ces piliers finement sculptés se trouvent dans les temples jumeaux de Sas Bahu, situés dans une ancienne forteresse de l’État du Madhya Pradesh, au centre de l’Inde. Datant vraisemblablement de la fin du XIe siècle, ils ont été endommagés au cours des guerres et des invasions, mais les visiteurs apprécient toujours leur beauté : des sculptures complexes et richement décorées, taillées dans le grès.",
+		"description": "Ces piliers finement sculptés se trouvent dans les temples jumeaux de Sas Bahu, situés dans une ancienne forteresse de l’État du Madhya Pradesh, au centre de l’Inde. Datant vraisemblablement de la fin du XIe siècle, ils ont été endommagés au cours des guerres et des invasions, mais les visiteurs apprécient toujours leur beauté : des sculptures complexes et richement décorées, taillées dans le grès.\nLe fort de Gwalior a été construit sur une colline de grès au-dessus de la ville de Gwalior. Ce site servait certainement déjà de forteresse dès le Ve siècle, et depuis ce point de vue privilégié, a été le témoin de l’ascension et de la chute des empires successifs pendant plus de 1.000 ans",
 		"location": [
 			26.232143,
 			78.169252
@@ -11016,5 +11016,30 @@
 		"date": "2026-12-28",
 		"bing_url": "https://bing.com/th?id=OHR.GwaliorTemple_FR-FR1004458056_UHD.jpg",
 		"url": "https://bing.npanuhin.me/FR/fr/2026-12-28.jpg"
+	},
+	{
+		"title": "Chocolate Hills de Bohol, Philippines",
+		"caption": "Un nom savoureux",
+		"subtitle": "Chocolate Hills de Bohol, Philippines",
+		"copyright": "© Maciej Rutkowski/Getty Images",
+		"description": "Les Chocolate Hills comptent parmi les merveilles naturelles les plus saisissantes des Philippines. Ces centaines de collines coniques atteignent parfois 120 mètres de haut et s’étendent à perte de vue sur l’île de Bohol. L’herbe qui les recouvre prend une teinte brun cacao pendant la saison sèche, ce qui donne leur nom. Elle redevient verte à la saison des pluies.\nLes histoires locales racontent que ces collines seraient les vestiges de rochers lancés par des géants au combat, ou encore les larmes d’un géant au cœur brisé. Les scientifiques pensent que des mouvements tectoniques soulevant d’anciens récifs coralliens et associés aux pluies et à l’érosion ont façonné ces monticules en forme de taupinières.",
+		"location": [
+			9.861155,
+			124.135165
+		],
+		"date": "2026-12-29",
+		"bing_url": "https://bing.com/th?id=OHR.BoholHills_FR-FR6013746648_UHD.jpg",
+		"url": "https://bing.npanuhin.me/FR/fr/2026-12-29.jpg"
+	},
+	{
+		"title": "Rocca Calascio, les Abruzzes, Italie",
+		"caption": "Château dans les airs",
+		"subtitle": null,
+		"copyright": "© Robert Harding/Adobe Stock",
+		"description": "Le crépuscule tombe sur les Apennins et sur ce hameau médiéval blotti au pied de la forteresse de Rocca Calascio, qui s’élève à 1 460 mètres d’altitude dans la province de L'Aquila. Le village a été durement touché par un tremblement de terre dévastateur en 1703 et est aujourd'hui en grande partie abandonné. Mais les randonneurs et les touristes continuent de se rendre à Rocca Calascio.",
+		"location": null,
+		"date": "2026-12-30",
+		"bing_url": "https://bing.com/th?id=OHR.CastleCalascio_FR-FR2052296980_UHD.jpg",
+		"url": "https://bing.npanuhin.me/FR/fr/2026-12-30.jpg"
 	}
 ]

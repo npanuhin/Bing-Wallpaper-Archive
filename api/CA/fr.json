@@ -11028,7 +11028,7 @@
 	{
 		"title": "Temple Sas Bahu, fort de Gwalior, Madhya Pradesh, Inde",
 		"caption": "Sculpté dans le grès",
-		"subtitle": null,
+		"subtitle": "Temple Sas Bahu, Madhya Pradesh, Inde",
 		"copyright": "© ImagesofIndia/Shutterstock",
 		"description": "Ces murs et piliers richement sculptés appartiennent aux temples jumeaux de Sas Bahu, situés à l’intérieur de l’imposant fort de Gwalior, dans le centre de l’Inde. Datant de la fin du XIᵉ siècle, ces temples ont subi des dommages au fil des guerres et des invasions, mais leurs remarquables détails architecturaux demeurent. Les sculptures complexes et les élégants piliers taillés dans le grès témoignent du savoir-faire exceptionnel des artisans de l’époque et constituent de magnifiques exemples de l’art des temples indiens. Faisant partie du complexe historique du fort de Gwalior, perché sur une colline de grès dominant la ville, ce site stratégique aurait servi de forteresse dès le Ve siècle et a été le témoin de plus de mille ans d’histoire.",
 		"location": [
@@ -11038,5 +11038,19 @@
 		"date": "2026-12-28",
 		"bing_url": "https://bing.com/th?id=OHR.GwaliorTemple_FR-CA1015645364_UHD.jpg",
 		"url": "https://bing.npanuhin.me/CA/fr/2026-12-28.jpg"
+	},
+	{
+		"title": "Chocolate Hills à Bohol, aux Philippines",
+		"caption": "À la découverte des Chocolate Hills",
+		"subtitle": null,
+		"copyright": "© Maciej Rutkowski/Getty Images",
+		"description": "Parsemées à travers les paysages verdoyants de l’île de Bohol, les Chocolate Hills comptent parmi les merveilles naturelles les plus fascinantes des Philippines. Des centaines de collines coniques presque parfaitement uniformes s’étendent à perte de vue, certaines atteignant jusqu’à 120 mètres de hauteur. Pendant la saison sèche, l’herbe qui les recouvre prend une teinte brun chocolat qui leur a valu leur nom, avant de reverdir avec le retour des pluies. Les scientifiques pensent que ces formations sont issues d’anciens récifs coralliens soulevés par l’activité tectonique puis sculptés par l’érosion au fil de millions d’années. Selon les légendes locales, elles seraient plutôt l’œuvre de géants ou les larmes d’un cœur brisé.",
+		"location": [
+			9.861155,
+			124.135165
+		],
+		"date": "2026-12-29",
+		"bing_url": "https://bing.com/th?id=OHR.BoholHills_FR-CA4501201264_UHD.jpg",
+		"url": "https://bing.npanuhin.me/CA/fr/2026-12-29.jpg"
 	}
 ]

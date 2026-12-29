@@ -11017,7 +11017,7 @@
 	{
 		"title": "Sas Bahu Temple, Gwalior Fort, Madhya Pradesh, India",
 		"caption": "Carved in sandstone",
-		"subtitle": null,
+		"subtitle": "Sas Bahu Temple, Gwalior Fort, Madhya Pradesh, India",
 		"copyright": "© ImagesofIndia/Shutterstock",
 		"description": "These intricately carved walls and pillars are found within the twin Sas Bahu temples, which sit within an ancient, sprawling fortress in central India. Believed to date back to the late 11th century, the temples were damaged during subsequent wars and invasions, but visitors can still appreciate their artistry, including intricate sculptures and ornate pillars carved from sandstone, fine examples of Indian temple art. They form part of the older Gwalior Fort complex, built on a flat-topped sandstone hill nearly 100 metres above the city of Gwalior in the state of Madhya Pradesh. The site is thought to have been used as a fort as far back as the fifth century, and from this vantage point, empires have risen and fallen over more than 1,000 years.",
 		"location": [
@@ -11027,5 +11027,30 @@
 		"date": "2026-12-28",
 		"bing_url": "https://bing.com/th?id=OHR.GwaliorTemple_EN-GB9648954781_UHD.jpg",
 		"url": "https://bing.npanuhin.me/GB/en/2026-12-28.jpg"
+	},
+	{
+		"title": "Chocolate Hills in Bohol, Philippines",
+		"caption": "A taste of the Chocolate Hills",
+		"subtitle": "Chocolate Hills in Bohol, Philippines",
+		"copyright": "© Maciej Rutkowski/Getty Images",
+		"description": "Dotted around this lush terrain on the island of Bohol, the Chocolate Hills are among the Philippines' most eye-catching natural wonders. There are hundreds of these strangely uniform, conical hills, some reaching up to 120 metres tall, stretching as far as the eye can see. The grass covering the hills turns a cocoa-brown colour during the dry season, hence the name, but turns green again when the rain returns. Tectonic activity is thought to have lifted ancient coral reef limestone from the seabed, which rain and erosion then shaped into these molehill-like mounds over millions of years. Alternatively, local folklore offers a different explanation: the hills are said to be the remnants of boulders thrown by battling giants, or the tears of a giant whose heart was broken.",
+		"location": [
+			9.861155,
+			124.135165
+		],
+		"date": "2026-12-29",
+		"bing_url": "https://bing.com/th?id=OHR.BoholHills_EN-GB4248363253_UHD.jpg",
+		"url": "https://bing.npanuhin.me/GB/en/2026-12-29.jpg"
+	},
+	{
+		"title": "Rocca Calascio castle, Abruzzo, Italy",
+		"caption": "A fortress in the sky",
+		"subtitle": null,
+		"copyright": "© Robert Harding/Adobe Stock",
+		"description": "As dusk falls on the Apennine Mountains, a medieval hamlet huddles beneath one of Italy's highest fortresses. Both the Rocca Calascio fortress and village were badly damaged by a devastating earthquake in 1703 and are now largely abandoned. But walkers and visitors still make the trek to Rocca Calascio, which stands approximately 1,460 metres above sea level, in the province of L'Aquila. Probably built as a watchtower around 1000 CE, it was fortified in the following centuries as the settlement developed around it. But with no invading forces to fend off, the fortress was likely used instead to guard the routes taken by shepherds moving sheep between mountain pastures and the plains. After the earthquake, villagers moved further down the hillside, leaving behind crumbling medieval buildings. The fort and some buildings have been partially stabilised, while others remain in a state of dignified ruin.",
+		"location": null,
+		"date": "2026-12-30",
+		"bing_url": "https://bing.com/th?id=OHR.CastleCalascio_EN-GB5823508267_UHD.jpg",
+		"url": "https://bing.npanuhin.me/GB/en/2026-12-30.jpg"
 	}
 ]

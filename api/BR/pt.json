@@ -11017,7 +11017,7 @@
 	{
 		"title": "Templo Sas Bahu, Forte de Gwalior, Madhya Pradesh, Índia",
 		"caption": "Esculpido em arenito",
-		"subtitle": null,
+		"subtitle": "Templo Sas Bahu, Forte de Gwalior, Madhya Pradesh, Índia",
 		"copyright": "© ImagesofIndia/Shutterstock",
 		"description": "Estas paredes e pilares ricamente esculpidos fazem parte dos templos gêmeos de Sas Bahu, situados dentro de uma antiga e vasta fortaleza no centro da Índia. Acredita-se que remontem ao final do século XI. Embora tenham sido danificados durante guerras e invasões posteriores, os visitantes ainda podem admirar sua riqueza artística: esculturas detalhadas e pilares ornamentados, talhados em arenito, que são excelentes exemplos da arte escultórica dos templos indianos. Os templos integram o antigo complexo do Forte de Gwalior, construído sobre uma colina de arenito de topo plano, quase 100 metros acima da cidade de Gwalior, no estado de Madhya Pradesh. Acredita-se que o local já fosse usado como fortaleza no século V e, desse ponto privilegiado, foi possível testemunhar a ascensão e a queda de impérios ao longo de mais de mil anos.",
 		"location": [
@@ -11027,5 +11027,30 @@
 		"date": "2026-12-28",
 		"bing_url": "https://bing.com/th?id=OHR.GwaliorTemple_PT-BR1907512131_UHD.jpg",
 		"url": "https://bing.npanuhin.me/BR/pt/2026-12-28.jpg"
+	},
+	{
+		"title": "Colinas de Chocolate em Bohol, Filipinas",
+		"caption": "Um pouco das Colinas de Chocolate",
+		"subtitle": "Colinas de Chocolate em Bohol, Filipinas",
+		"copyright": "© Maciej Rutkowski/Getty Images",
+		"description": "Espalhadas pela paisagem exuberante da ilha de Bohol, as Chocolate Hills (Colinas de Chocolate) estão entre as maravilhas naturais mais impressionantes das Filipinas. São centenas de colinas cônicas, de formato curiosamente uniforme, algumas com até 120 metros de altura, que se estendem até onde a vista alcança. Durante a estação seca, a grama que cobre as colinas ganha um tom marrom semelhante ao do cacau — daí o nome — e volta a ficar verde com o retorno das chuvas. Acredita-se que movimentos tectônicos tenham elevado do fundo do mar o calcário de antigos recifes de coral e que, ao longo de milhões de anos, a chuva e a erosão tenham moldado essas elevações, que lembram montes de terra feitos por toupeiras. Mas talvez você prefira a explicação do folclore local: as colinas seriam restos de enormes pedras arremessadas por gigantes durante uma batalha ou as lágrimas de um gigante que teve o coração partido.",
+		"location": [
+			9.861155,
+			124.135165
+		],
+		"date": "2026-12-29",
+		"bing_url": "https://bing.com/th?id=OHR.BoholHills_PT-BR4784058325_UHD.jpg",
+		"url": "https://bing.npanuhin.me/BR/pt/2026-12-29.jpg"
+	},
+	{
+		"title": "Castelo de Rocca Calascio, Abruzzo, Itália",
+		"caption": "Uma fortaleza no céu",
+		"subtitle": null,
+		"copyright": "© Robert Harding/Adobe Stock",
+		"description": "Ao cair da noite sobre os Apeninos, um vilarejo medieval se aninha abaixo de uma das fortalezas mais altas da Itália. Tanto a fortaleza de Rocca Calascio quanto o povoado foram duramente atingidos por um terremoto devastador em 1703 e hoje estão, em grande parte, abandonados. Ainda assim, caminhantes e turistas continuam fazendo a jornada até Rocca Calascio, situada a cerca de 1.460 metros acima do nível do mar, na província de L'Aquila. Provavelmente construída como uma torre de vigia por volta do ano 1000 d.C., a estrutura foi fortificada nos séculos seguintes, à medida que o povoado se desenvolvia ao seu redor.",
+		"location": null,
+		"date": "2026-12-30",
+		"bing_url": "https://bing.com/th?id=OHR.CastleCalascio_PT-BR2344044828_UHD.jpg",
+		"url": "https://bing.npanuhin.me/BR/pt/2026-12-30.jpg"
 	}
 ]

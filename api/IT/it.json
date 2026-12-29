@@ -11006,7 +11006,7 @@
 	{
 		"title": "Tempio di Sas Bahu, Forte di Gwalior, Madhya Pradesh, India",
 		"caption": "Scolpito nella storia",
-		"subtitle": null,
+		"subtitle": "Tempio di Sas Bahu, Forte di Gwalior, India",
 		"copyright": "© ImagesofIndia/Shutterstock",
 		"description": "I templi gemelli di Sas Bahu custodiscono splendide sculture e colonne finemente intagliate nella pietra, testimonianza dell'antica arte indiana. Risalenti alla fine dell'XI secolo, e danneggiati nel tempo da guerre e invasioni, conservano ancora oggi il loro fascino straordinario. I templi sorgono all'interno del maestoso Forte di Gwalior, nel Madhya Pradesh, costruito su una collina di arenaria che domina la città da circa 100 metri d'altezza. Utilizzato come fortezza già dal V secolo, questo luogo millenario ha assistito all'ascesa e alla caduta di grandi imperi, custodendo tra le sue mura secoli di storia.",
 		"location": [
@@ -11016,5 +11016,30 @@
 		"date": "2026-12-28",
 		"bing_url": "https://bing.com/th?id=OHR.GwaliorTemple_IT-IT2494893246_UHD.jpg",
 		"url": "https://bing.npanuhin.me/IT/it/2026-12-28.jpg"
+	},
+	{
+		"title": "Colline di Cioccolato, isola di Bohol, Filippine",
+		"caption": "Colline tutte da gustare",
+		"subtitle": "Colline di Cioccolato, isola di Bohol, Filippine",
+		"copyright": "© Maciej Rutkowski/Getty Images",
+		"description": "Le Colline di Cioccolato si estendono a perdita d'occhio sull'isola di Bohol, nelle Filippine, creando uno straordinario scenario naturale. Queste singolari alture dalla forma conica, alte fino a 120 metri, si tingono di color cacao (da qui il loro nome) durante la stagione secca, per poi tornare verdi con l’arrivo delle piogge. Si sarebbero formate milioni di anni fa, quando movimenti tettonici sollevarono antichi depositi calcarei di origine corallina, successivamente modellati dall'erosione. Secondo alcune leggende locali, le colline sarebbero nate da massi scagliati durante una battaglia tra giganti oppure dalle lacrime pietrificate di un gigante dal cuore spezzato.",
+		"location": [
+			9.861155,
+			124.135165
+		],
+		"date": "2026-12-29",
+		"bing_url": "https://bing.com/th?id=OHR.BoholHills_IT-IT3768711478_UHD.jpg",
+		"url": "https://bing.npanuhin.me/IT/it/2026-12-29.jpg"
+	},
+	{
+		"title": "Castello di Rocca Calascio, Abruzzo, Italia",
+		"caption": "Una fortezza nel cielo",
+		"subtitle": null,
+		"copyright": "© Robert Harding/Adobe Stock",
+		"description": "Al calar della sera, tra le montagne dell’Appennino, un antico borgo medievale riposa ai piedi di una delle fortezze più alte d’Italia. Situata a circa 1.460 metri di altitudine, in provincia dell’Aquila, Rocca Calascio nacque intorno all’anno Mille come torre di avvistamento, per poi diventare una fortezza a protezione delle vie della transumanza. Nel 1703, un devastante terremoto danneggiò gravemente il castello e il villaggio, spingendo gli abitanti a trasferirsi più a valle. Oggi, tra edifici parzialmente restaurati e suggestive rovine medievali, questo luogo ricco di storia continua ad affascinare escursionisti e visitatori.",
+		"location": null,
+		"date": "2026-12-30",
+		"bing_url": "https://bing.com/th?id=OHR.CastleCalascio_IT-IT3995748763_UHD.jpg",
+		"url": "https://bing.npanuhin.me/IT/it/2026-12-30.jpg"
 	}
 ]

@@ -11006,9 +11006,9 @@
 	{
 		"title": "Templo Sas Bahu, Fuerte de Gwalior, Madhya Pradesh, India",
 		"caption": "Esculpido en arenisca",
-		"subtitle": null,
+		"subtitle": "Templo Sas Bahu, Fuerte de Gwalior, Madhya Pradesh, India",
 		"copyright": "© ImagesofIndia/Shutterstock",
-		"description": "Estas paredes y pilares intrincadamente tallados se encuentran en los templos gemelos de Sas Bahu, situados dentro de una antigua y extensa fortaleza del centro de la India. Se cree que datan de finales del siglo XI y sufrieron daños durante las guerras e invasiones posteriores, pero los visitantes aún pueden apreciar su artesanía: esculturas complejas y pilares ornamentados tallados en arenisca, magníficos ejemplos de la escultura de los templos indios.",
+		"description": "Estas paredes y pilares intrincadamente tallados se encuentran en los templos gemelos de Sas Bahu, situados dentro de una antigua y extensa fortaleza del centro de la India. Se cree que datan de finales del siglo XI y sufrieron daños durante las guerras e invasiones posteriores, pero los visitantes aún pueden apreciar su artesanía: esculturas complejas y pilares ornamentados tallados en arenisca, magníficos ejemplos de la escultura de los templos indios.\nForman parte del complejo, más antiguo, del fuerte de Gwalior, construido en una colina de arenisca de cima plana a unos 100 m sobre la ciudad de Gwalior, en el estado de Madhya Pradesh. Se cree que el lugar se utilizó como fortaleza desde el siglo V y, desde este punto estratégico, se ha presenciado el auge y la caída de imperios durante más de 1000 años.",
 		"location": [
 			26.232143,
 			78.169252
@@ -11016,5 +11016,30 @@
 		"date": "2026-12-28",
 		"bing_url": "https://bing.com/th?id=OHR.GwaliorTemple_ES-ES1141504065_UHD.jpg",
 		"url": "https://bing.npanuhin.me/ES/es/2026-12-28.jpg"
+	},
+	{
+		"title": "Colinas de Chocolate en Bohol, Filipinas",
+		"caption": "Un bocado de las Colinas de Chocolate",
+		"subtitle": "Colinas de Chocolate en Bohol, Filipinas",
+		"copyright": "© Maciej Rutkowski/Getty Images",
+		"description": "Repartidas por este exuberante terreno de la isla de Bohol, las Colinas de Chocolate figuran entre las maravillas naturales más llamativas de Filipinas. Hay cientos de estas colinas cónicas de forma extrañamente uniforme, algunas de hasta 119 m de altura, que se extienden hasta donde alcanza la vista. La hierba que las cubre adopta un color marrón cacao durante la estación seca, de ahí su nombre, pero vuelve a ser verde cuando regresa la lluvia.\nSe cree que el movimiento tectónico elevó desde el lecho marino antiguas calizas de arrecife de coral, que la lluvia y la erosión modelaron a lo largo de millones de años hasta formar estos montículos con forma de topera. Quizá prefieras creer en cambio el folclore local: las colinas son los restos de rocas arrojadas por gigantes en plena batalla, o las lágrimas de un gigante con el corazón roto.",
+		"location": [
+			9.861155,
+			124.135165
+		],
+		"date": "2026-12-29",
+		"bing_url": "https://bing.com/th?id=OHR.BoholHills_ES-ES1439708923_UHD.jpg",
+		"url": "https://bing.npanuhin.me/ES/es/2026-12-29.jpg"
+	},
+	{
+		"title": "Castillo de Rocca Calascio, Abruzos, Italia",
+		"caption": "Una fortaleza en el cielo",
+		"subtitle": null,
+		"copyright": "© Robert Harding/Adobe Stock",
+		"description": "Al caer el crepúsculo sobre los Apeninos, una aldea medieval se acurruca bajo una de las fortalezas más elevadas de Italia. Tanto la fortaleza de Rocca Calascio como la aldea quedaron muy dañadas por un devastador terremoto en 1703 y hoy están en su mayor parte abandonadas. Aun así, senderistas y turistas siguen haciendo el camino hasta Rocca Calascio, que se alza a unos 1460 m sobre el nivel del mar, en la provincia de L'Aquila.",
+		"location": null,
+		"date": "2026-12-30",
+		"bing_url": "https://bing.com/th?id=OHR.CastleCalascio_ES-ES2597929089_UHD.jpg",
+		"url": "https://bing.npanuhin.me/ES/es/2026-12-30.jpg"
 	}
 ]

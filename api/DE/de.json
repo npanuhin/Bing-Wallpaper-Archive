@@ -11017,7 +11017,7 @@
 	{
 		"title": "Sas-Bahu-Tempel, Festung von Gwalior, Madhya Pradesh, Indien",
 		"caption": "In Sandstein geschnitzt",
-		"subtitle": null,
+		"subtitle": "Sas-Bahu-Tempel, Gwalior, Indien",
 		"copyright": "© ImagesofIndia/Shutterstock",
 		"description": "Diese kunstvoll geschnitzten Wände und Säulen befinden sich in den beiden Sas-Bahu-Tempeln, die Teil einer alten, weitläufigen Festung in Zentralindien sind. Sie stammen vermutlich aus dem späten 11. Jahrhundert und wurden im Laufe der Zeit durch Kriege und Eroberungen beschädigt, sind aber für Besucher nach wie vor zu bewundern: filigrane Skulpturen und reich verzierte, aus Sandstein gehauene Säulen, die als herausragende Beispiele der indischen Tempelbildhauerei gelten. Sie sind Teil des älteren Gwalior-Festungskomplexes, der auf einem 100 Meter hohen Tafelberg über der Stadt Gwalior im Bundesstaat Madhya Pradesh errichtet wurde. Dieser Ort diente vermutlich bereits im 5. Jahrhundert als Festung und hat seit über 1.000 Jahren den Aufstieg und Fall zahlreicher Imperien überdauert.",
 		"location": [
@@ -11027,5 +11027,30 @@
 		"date": "2026-12-28",
 		"bing_url": "https://bing.com/th?id=OHR.GwaliorTemple_DE-DE9630445365_UHD.jpg",
 		"url": "https://bing.npanuhin.me/DE/de/2026-12-28.jpg"
+	},
+	{
+		"title": "Die Chocolate Hills auf Bohol, Philippinen",
+		"caption": "Hügel aus Schokolade",
+		"subtitle": "Die Chocolate Hills auf Bohol, Philippinen",
+		"copyright": "© Maciej Rutkowski/Getty Images",
+		"description": "Diese Hügel mit dem ungewöhnlichen Namen \"Chocolate Hills\" (Schokoladehügel) liegen auf der Insel Bohol, eingebettet in eine tropische Landschaft, und zählen zu den faszinierendsten Naturwundern der Philippinen. Hunderte dieser erstaunlich symmetrischen, kegelförmigen Hügel, einige bis zu 120 Meter hoch, erstrecken sich so weit das Auge reicht. Während der Trockenzeit färbt sich das Gras auf den Hügeln kakaobraun – daher der Name –, wird aber wieder grün, sobald der Regen zurückkehrt. Vermutlich haben tektonische Verschiebungen den Kalkstein alter Korallenriffe vom Meeresboden angehoben, die dann durch Regen und Erosion über Millionen von Jahren zu diesen maulwurfshügelartigen Erhebungen geformt wurden. Für manche klingen lokale Legenden vielleicht plausibler: Die Hügel sollen die Überreste von Felsbrocken sein, die miteinander kämpfende Riesen geworfen haben, oder aber die Tränen eines Riesen, dessen Herz gebrochen wurde.",
+		"location": [
+			9.861155,
+			124.135165
+		],
+		"date": "2026-12-29",
+		"bing_url": "https://bing.com/th?id=OHR.BoholHills_DE-DE8844680409_UHD.jpg",
+		"url": "https://bing.npanuhin.me/DE/de/2026-12-29.jpg"
+	},
+	{
+		"title": "Burg Rocca Calascio, Abruzzen, Italien",
+		"caption": "Eine Festung im Himmel",
+		"subtitle": null,
+		"copyright": "© Robert Harding/Adobe Stock",
+		"description": "Wenn die Dämmerung über den Apenninen hereinbricht, liegt ein mittelalterliches Dörfchen im Schatten einer der höchstgelegenen Burganlagen Italiens. Sowohl die Festung Rocca Calascio als auch das Dorf wurden im Jahr 1703 von einem verheerenden Erdbeben stark beschädigt und sind heute fast vollständig verlassen. Trotzdem – oder vielleicht genau deshalb – ist die auf rund 1.500 Metern gelegene Burg in der Provinz L’Aquila ein beliebtes Ausflugsziel bei Wanderern und Touristen.",
+		"location": null,
+		"date": "2026-12-30",
+		"bing_url": "https://bing.com/th?id=OHR.CastleCalascio_DE-DE8947920083_UHD.jpg",
+		"url": "https://bing.npanuhin.me/DE/de/2026-12-30.jpg"
 	}
 ]
