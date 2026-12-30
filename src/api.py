@@ -1,19 +1,28 @@
 import datetime
 import json
 import os
+import re
 from dataclasses import asdict
 
 from structures import ApiEntry, DATE_FORMAT
 
+_LOCATION_ARRAY_RE = re.compile(
+    r'^(\t+"location": )\[\s*(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)\s*\]',
+    re.MULTILINE,
+)
+
 
 def write_json(data, paths: list[str], minify: bool = False):
-    content = json.dumps(
+    text = json.dumps(
         data,
         ensure_ascii=False,
         indent=None if minify else '\t',
         separators=(',', ':') if minify else None,
         default=lambda item: item.isoformat() if isinstance(item, (datetime.date, datetime.datetime)) else item,
-    ).encode('utf-8')
+    )
+    if not minify:
+        text = _LOCATION_ARRAY_RE.sub(r'\1[\2, \3]', text)
+    content = text.encode('utf-8')
 
     for path in paths:
         with open(path, 'wb') as file:
