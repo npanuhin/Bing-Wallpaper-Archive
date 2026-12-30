@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from dataclasses import fields
 
 from Region import REGIONS
 from structures import Api, ApiEntry
@@ -36,6 +37,7 @@ class ApiPostprocessor:
             api[i] = self.process_item(item)
 
         for processor in self.api_processors:
+            print(f'  Running {processor.__name__}...')
             api = processor(api)
 
         return api
@@ -65,6 +67,26 @@ postprocessor = ApiPostprocessor()
 @postprocessor.api_processor
 def sort_by_date(api: Api) -> Api:
     api.sort(key=lambda entry: entry.date)
+    return api
+
+
+RECENT_DAYS_TO_CHECK = 10
+
+
+@postprocessor.api_processor
+def check_recent_fields(api: Api) -> Api:
+    optional_fields = {'subtitle', 'location'}
+    required_fields = [f.name for f in fields(ApiEntry) if f.name not in optional_fields]
+    recent = api[-RECENT_DAYS_TO_CHECK:]
+    for entry in recent:
+        missing = [field for field in required_fields if not getattr(entry, field)]
+        if missing:
+            raise ValueError(f'Entry ({entry.date}) is missing required fields: {", ".join(missing)}')
+
+    for entry in recent[:-1]:
+        if not entry.subtitle:
+            raise ValueError(f'Entry ({entry.date}) is missing required field: subtitle')
+
     return api
 
 

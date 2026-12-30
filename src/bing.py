@@ -1,6 +1,8 @@
+import argparse
 import dataclasses
 import datetime
 import os
+import sys
 import urllib.parse
 from shutil import rmtree
 from collections.abc import Iterable
@@ -13,8 +15,10 @@ from bing_utils import extract_base_url, get_uhd_url
 from cloudflare import CloudflareR2
 from structures import ApiEntry, DATE_FORMAT
 from system_utils import mkpath, posixpath, warn, fetch_json
+from telegram import TelegramNotifier
 
 storage = CloudflareR2()
+notifier = TelegramNotifier()
 
 
 def parse_date(date_string: str) -> datetime.date | None:
@@ -276,12 +280,43 @@ def update(region: Region):
     print()
 
 
-def update_all():
-    for region in REGIONS:
-        update(region)
+def _resolve_regions(regions_arg: str | None) -> list[Region]:
+    if not regions_arg:
+        return list(REGIONS)
+
+    wanted = {r.strip() for r in regions_arg.split(',') if r.strip()}
+    selected = [
+        r for r in REGIONS
+        if str(r) in wanted or f'{r.api_country}-{r.api_lang}' in wanted
+    ]
+    matched = {str(r) for r in selected} | {f'{r.api_country}-{r.api_lang}' for r in selected}
+    unknown = sorted(wanted - matched)
+    if unknown:
+        raise ValueError(f'Unknown region(s): {", ".join(unknown)}')
+    return selected
+
+
+def update_all(regions: list[Region] | None = None):
+    target_regions = regions if regions is not None else list(REGIONS)
+
+    errors: list[str] = []
+    for region in target_regions:
+        try:
+            update(region)
+        except Exception as exc:
+            errors.append(f'{region}: {exc}')
+
+    if errors:
+        message = 'Bing Wallpaper Archive update failed:\n' + '\n'.join(f'- {e}' for e in errors)
+        print(message, file=sys.stderr)
+        notifier.send(message)
+        sys.exit(1)
 
 
 # ---------------------------------------------------- Development -----------------------------------------------------
 
 if __name__ == '__main__':
-    update_all()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--regions', help='Comma-separated list of regions to update (default: all)')
+    args = parser.parse_args()
+    update_all(_resolve_regions(args.regions))

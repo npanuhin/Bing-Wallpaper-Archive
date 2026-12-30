@@ -8,7 +8,10 @@ import time
 from system_utils import clear_cache
 
 SRC_DIR = os.path.dirname(os.path.abspath(__file__))
-USE_COLOR = sys.stdout.isatty() and 'NO_COLOR' not in os.environ
+USE_COLOR = (
+    (sys.stdout.isatty() or 'GITHUB_ACTIONS' in os.environ or 'FORCE_COLOR' in os.environ)
+    and 'NO_COLOR' not in os.environ
+)
 
 
 def _color(text: str, code: str) -> str:
@@ -18,37 +21,41 @@ def _color(text: str, code: str) -> str:
 def run_step(name: str, cmd: list[str], cwd: str = SRC_DIR) -> tuple[str, int, float]:
     env = os.environ.copy()
     env['PYTHONPATH'] = SRC_DIR
+    env['PYTHONUNBUFFERED'] = '1'
     start = time.perf_counter()
-    print(f'{_color(f"==> [{name}]", "1;36")} {_color(" ".join(cmd), "2")}')
+    print(f'{_color(f"==> [{name}]", "1;36")} {_color(" ".join(cmd), "2")}', flush=True)
     result = subprocess.run(cmd, cwd=cwd, env=env)
     elapsed = time.perf_counter() - start
     if result.returncode == 0:
         status = _color('OK', '1;32')
     else:
         status = _color(f'FAIL ({result.returncode})', '1;31')
-    print(f'{_color(f"<== [{name}]", "1;36")} {status} {_color(f"in {elapsed:.1f}s", "2")}\n')
+    print(f'{_color(f"<== [{name}]", "1;36")} {status} {_color(f"in {elapsed:.1f}s", "2")}\n', flush=True)
     return name, result.returncode, elapsed
 
 
-def cmd_build() -> int:
+def cmd_build(extra_args: list[str]) -> int:
     clear_cache()
-    _, code, _ = run_step('website', [sys.executable, 'website/build_website.py'])
+    _, code, _ = run_step('frontend', ['node', 'build_pages.js', '--emptyOutDir'], cwd=os.path.join(SRC_DIR, 'website'))
+    if code != 0:
+        return code
+    _, code, _ = run_step('website-data', [sys.executable, 'website/build_website.py', *extra_args])
     if code != 0:
         return code
     _, code, _ = run_step('readme', [sys.executable, 'update_readme.py'])
     return code
 
 
-def cmd_bing() -> int:
-    _, code, _ = run_step('bing', [sys.executable, 'bing.py'])
+def cmd_bing(extra_args: list[str]) -> int:
+    _, code, _ = run_step('bing', [sys.executable, 'bing.py', *extra_args])
     return code
 
 
-def cmd_check() -> int:
+def cmd_check(extra_args: list[str]) -> int:
     steps = [
         ('ruff', ['ruff', 'check']),
         ('pyrefly', ['pyrefly', 'check']),
-        ('pytest', [sys.executable, '-m', 'pytest', 'tests/']),
+        ('pytest', [sys.executable, '-m', 'pytest', 'tests/', *extra_args]),
     ]
     failed = 0
     for name, cmd in steps:
@@ -68,8 +75,8 @@ COMMANDS = {
 def main() -> int:
     parser = argparse.ArgumentParser(description='Unified runner for Bing Wallpaper Archive tasks.')
     parser.add_argument('command', choices=sorted(COMMANDS), help='Task to run')
-    args = parser.parse_args()
-    return COMMANDS[args.command]()
+    args, extra_args = parser.parse_known_args()
+    return COMMANDS[args.command](extra_args)
 
 
 if __name__ == '__main__':

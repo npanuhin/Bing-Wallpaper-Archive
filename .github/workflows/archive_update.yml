@@ -5,6 +5,11 @@ on:
     - cron: '35 18 * * *'               # +5 min after en-IN update (UTC)
     - cron: '5 0,3,5,8,15,16,23 * * *'  # +5 min after other region updates (UTC)
   workflow_dispatch:
+    inputs:
+      regions:
+        description: 'Comma-separated regions to update (empty = all)'
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -106,38 +111,52 @@ jobs:
 
       - name: Update archive
         working-directory: src
-        run: python bing.py
         env:
+          EVENT_NAME: '${{ github.event_name }}'
+          REGIONS: '${{ inputs.regions }}'
           CLOUDFLARE_ACCOUNT_ID: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}'
           CLOUDFLARE_R2_ACCESS_KEY_ID: '${{ secrets.CLOUDFLARE_R2_ACCESS_KEY_ID }}'
           CLOUDFLARE_R2_API_TOKEN: '${{ secrets.CLOUDFLARE_R2_API_TOKEN }}'
+          TELEGRAM_BOT_TOKEN: '${{ secrets.TELEGRAM_BOT_TOKEN }}'
+          TELEGRAM_CHAT_ID: '${{ secrets.TELEGRAM_CHAT_ID }}'
+        run: |
+          if [ -z "$REGIONS" ] && [ "$EVENT_NAME" = "schedule" ]; then
+            case "$(date -u +%H)" in
+              00) REGIONS="en-GB" ;;
+              03) REGIONS="pt-BR" ;;
+              05) REGIONS="en-CA,fr-CA" ;;
+              08) REGIONS="en-US,ROW" ;;
+              15) REGIONS="ja-JP" ;;
+              16) REGIONS="zh-CN" ;;
+              18) REGIONS="en-IN" ;;
+              23) REGIONS="de-DE,fr-FR,it-IT,es-ES" ;;
+            esac
+          fi
+
+          if [ -n "$REGIONS" ]; then
+            python run.py bing --regions "$REGIONS"
+          else
+            python run.py bing
+          fi
 
       # ----------------------------------------------------------------------------------------------------------------
 
       - name: Build website
-        working-directory: src/website
-        run: npm run build
+        working-directory: src
         env:
           CLOUDFLARE_ACCOUNT_ID: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}'
           CLOUDFLARE_R2_ACCESS_KEY_ID: '${{ secrets.CLOUDFLARE_R2_ACCESS_KEY_ID }}'
           CLOUDFLARE_R2_API_TOKEN: '${{ secrets.CLOUDFLARE_R2_API_TOKEN }}'
+        run: python run.py build
 
       - name: Deploy website
         working-directory: src/website
-        run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKERS_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
 
       # ----------------------------------------------------------------------------------------------------------------
-
-      - name: Update README
-        working-directory: src
-        run: python update_readme.py
-        env:
-          CLOUDFLARE_ACCOUNT_ID: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}'
-          CLOUDFLARE_R2_ACCESS_KEY_ID: '${{ secrets.CLOUDFLARE_R2_ACCESS_KEY_ID }}'
-          CLOUDFLARE_R2_API_TOKEN: '${{ secrets.CLOUDFLARE_R2_API_TOKEN }}'
 
       - name: Get previous commit author
         id: previous_commit
