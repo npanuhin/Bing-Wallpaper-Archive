@@ -1,0 +1,25 @@
+[Unit]
+Description=Run Bing Wallpaper Archive trigger at exact Bing publish times (UTC)
+
+[Timer]
+# en-GB
+OnCalendar=*-*-* 00:01:00 UTC
+# pt-BR
+OnCalendar=*-*-* 03:01:00 UTC
+# en-CA, fr-CA
+OnCalendar=*-*-* 05:01:00 UTC
+# en-US, ROW
+OnCalendar=*-*-* 08:01:00 UTC
+# ja-JP
+OnCalendar=*-*-* 15:01:00 UTC
+# zh-CN
+OnCalendar=*-*-* 16:01:00 UTC
+# en-IN
+OnCalendar=*-*-* 18:31:00 UTC
+# de-DE, fr-FR, it-IT, es-ES
+OnCalendar=*-*-* 23:01:00 UTC
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

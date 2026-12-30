@@ -1,0 +1,10 @@
+[Unit]
+Description=Trigger Bing Wallpaper Archive GitHub Actions workflow
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /root/systemd_trigger/trigger.py
+StandardOutput=append:/root/systemd_trigger/trigger.log
+StandardError=append:/root/systemd_trigger/trigger.log
