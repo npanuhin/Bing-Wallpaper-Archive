@@ -4,6 +4,7 @@ import os
 import shutil
 from pathlib import Path
 from threading import Lock
+from time import sleep
 from typing import Any, NoReturn
 
 import requests
@@ -50,14 +51,31 @@ def error(message: str) -> NoReturn:
 
 
 DEFAULT_REQUEST_TIMEOUT = 30
+FETCH_JSON_RETRIES = 5
 
 
-def fetch_json(url: str, *args: Any, timeout: float = DEFAULT_REQUEST_TIMEOUT, **kwargs: Any) -> Any:
-    r = requests.get(url, *args, timeout=timeout, **kwargs)
-    try:
-        return r.json()
-    except Exception:
-        error(f'Failed to fetch JSON from {r.url}')
+def fetch_json(
+    url: str,
+    *args: Any,
+    timeout: float = DEFAULT_REQUEST_TIMEOUT,
+    retries: int = FETCH_JSON_RETRIES,
+    **kwargs: Any,
+) -> Any:
+    last_error: Exception | None = None
+    last_url = url
+    for attempt in range(1, retries + 1):
+        try:
+            r = requests.get(url, *args, timeout=timeout, **kwargs)
+            last_url = r.url
+            r.raise_for_status()
+            return r.json()
+        except Exception as err:
+            last_error = err
+            if attempt < retries:
+                delay = min(2 ** attempt, 16)
+                warn(f'fetch_json failed (attempt {attempt}/{retries}) for {last_url}: {err}. Retrying in {delay}s...')
+                sleep(delay)
+    error(f'Failed to fetch JSON from {last_url} after {retries} attempts: {last_error}')
 
 
 # ----------------------------------------------------- Run cache ------------------------------------------------------
