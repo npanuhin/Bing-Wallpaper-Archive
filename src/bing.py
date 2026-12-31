@@ -132,7 +132,7 @@ def update_from_hp_image_archive(region: Region, bing_url_mapping: dict[str, str
 
     data = fetch_json(
         'https://www.bing.com/HPImageArchive.aspx',
-        params={'mkt': region, 'setlang': region.lang, 'cc': region.country, 'format': 'js', 'idx': 0, 'n': 100}
+        params={'mkt': region.mkt, 'setlang': region.lang, 'cc': region.country, 'format': 'js', 'idx': 0, 'n': 100}
     )['images']
 
     for image_data in data:
@@ -177,7 +177,7 @@ def update_from_hp_api_model(region: Region, bing_url_mapping: dict[str, str]) -
 
     data = fetch_json(
         'https://www.bing.com/hp/api/model',
-        params={'mkt': region, 'setlang': region.lang, 'cc': region.country}
+        params={'mkt': region.mkt, 'setlang': region.lang, 'cc': region.country}
     )['MediaContents']
 
     for image_data in data:
@@ -217,7 +217,7 @@ def update_from_hp_image_gallery(region: Region, bing_url_mapping: dict[str, str
     print('Getting title, subtitle, copyright, description and image url from bing.com/hp/api/v1/imagegallery...')
     data = fetch_json(
         'https://www.bing.com/hp/api/v1/imagegallery',
-        params={'mkt': region, 'setlang': region.lang, 'cc': region.country, 'format': 'json'}
+        params={'mkt': region.mkt, 'setlang': region.lang, 'cc': region.country, 'format': 'json'}
     )['data']['images']
 
     for image_data in data:
@@ -284,16 +284,12 @@ def _resolve_regions(regions_arg: str | None) -> list[Region]:
     if not regions_arg:
         return list(REGIONS)
 
-    wanted = {r.strip() for r in regions_arg.split(',') if r.strip()}
-    selected = [
-        r for r in REGIONS
-        if str(r) in wanted or f'{r.api_country}-{r.api_lang}' in wanted
-    ]
-    matched = {str(r) for r in selected} | {f'{r.api_country}-{r.api_lang}' for r in selected}
-    unknown = sorted(wanted - matched)
+    by_id = {str(r): r for r in REGIONS}
+    wanted = list(dict.fromkeys(r.strip() for r in regions_arg.split(',') if r.strip()))
+    unknown = sorted(set(wanted) - by_id.keys())
     if unknown:
         raise ValueError(f'Unknown region(s): {", ".join(unknown)}')
-    return selected
+    return [by_id[name] for name in wanted]
 
 
 def update_all(regions: list[Region] | None = None):

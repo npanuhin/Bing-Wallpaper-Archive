@@ -18,8 +18,12 @@ class Market:
             self.lang = self.api_lang = lang.lower()
             self.country = self.api_country = country.upper()
 
-    def __str__(self):
+    @property
+    def mkt(self) -> str:
         return f'{self.lang}-{self.api_country}'
+
+    def __str__(self):
+        return 'ROW' if self.api_country == 'ROW' else self.mkt
 
     def __repr__(self):
         if self.api_country == 'ROW':
